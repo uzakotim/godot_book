@@ -2976,6 +2976,7 @@ tracks/97/keys = PackedFloat32Array(0, 1, 0.99999964, 1.0000005, 0.9999986)
 [sub_resource type="Animation" id="Animation_vpik0"]
 resource_name = "fight_idle"
 length = 1.5
+loop_mode = 1
 tracks/0/type = "position_3d"
 tracks/0/imported = true
 tracks/0/enabled = true
@@ -5046,6 +5047,7 @@ tracks/97/keys = PackedFloat32Array(0, 1, 0.9999978, 1.000002, 0.9999984)
 [sub_resource type="Animation" id="Animation_6xq0g"]
 resource_name = "idle"
 length = 1.3666667
+loop_mode = 1
 tracks/0/type = "position_3d"
 tracks/0/imported = true
 tracks/0/enabled = true
@@ -6426,6 +6428,7 @@ tracks/97/keys = PackedFloat32Array(0, 1, 0.9999995, 1.0000017, 0.9999983)
 [sub_resource type="Animation" id="Animation_5v71l"]
 resource_name = "run"
 length = 0.6333333
+loop_mode = 1
 tracks/0/type = "position_3d"
 tracks/0/imported = true
 tracks/0/enabled = true
@@ -7116,6 +7119,7 @@ tracks/97/keys = PackedFloat32Array(0, 1, 0.9999995, 0.9999997, 0.99999905)
 [sub_resource type="Animation" id="Animation_71ff6"]
 resource_name = "walk"
 length = 1.0333333
+loop_mode = 1
 tracks/0/type = "position_3d"
 tracks/0/imported = true
 tracks/0/enabled = true
@@ -7838,30 +7842,37 @@ animation = &"walk"
 advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_83hs8"]
+xfade_time = 0.2
 advance_mode = 2
 advance_condition = &"move"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_x8kxw"]
+xfade_time = 0.2
 advance_mode = 2
 advance_condition = &"idle"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_aqcbf"]
+xfade_time = 0.1
 advance_mode = 2
 advance_condition = &"falling"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_gskgj"]
+xfade_time = 0.15
 advance_mode = 2
 advance_condition = &"move"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_06mnu"]
+xfade_time = 0.1
 advance_mode = 2
 advance_condition = &"landing"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_mhpjh"]
+xfade_time = 0.1
 advance_mode = 2
 advance_condition = &"falling"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5qrx2"]
+xfade_time = 0.15
 advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_aqcbf"]
