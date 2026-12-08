@@ -22,6 +22,7 @@ public partial class Player : CharacterBody3D
     public override void _Ready()
     {
         cameraPivot = GetNode<Node3D>("CameraPivot");
+        GetNode<SpringArm3D>("CameraPivot/SpringArm3D").AddExcludedObject(GetRid());
         body = GetNode<Node3D>("Body");
         rotation = body.Rotation;
         anim = GetNode<AnimationTree>("AnimationTree");
@@ -39,12 +40,13 @@ public partial class Player : CharacterBody3D
     {
         if (@event is InputEventMouseMotion mouseMotion)
         {
-            cameraPivot.RotateY(ConvertDegreesToRadians(-mouseMotion.Relative.X * cameraSensitivity_H));
-            cameraPivot.RotateX(ConvertDegreesToRadians(-mouseMotion.Relative.Y * cameraSensitivity_V));
-
-            // Clamp vertical rotation (X-axis) to avoid flipping/upside down
             Vector3 camRot = cameraPivot.Rotation;
-            camRot.X = Mathf.Clamp(camRot.X, -ConvertDegreesToRadians(maxSpringRotation.X), ConvertDegreesToRadians(maxSpringRotation.X));
+            camRot.Y -= ConvertDegreesToRadians(mouseMotion.Relative.X * cameraSensitivity_H);
+            camRot.X = Mathf.Clamp(
+                camRot.X - ConvertDegreesToRadians(mouseMotion.Relative.Y * cameraSensitivity_V),
+                -ConvertDegreesToRadians(maxSpringRotation.X),
+                ConvertDegreesToRadians(maxSpringRotation.X)
+            );
             camRot.Z = 0; // Keep camera level
             cameraPivot.Rotation = camRot;
         }
